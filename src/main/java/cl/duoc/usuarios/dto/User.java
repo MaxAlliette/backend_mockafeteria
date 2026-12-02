@@ -16,7 +16,7 @@ import lombok.NoArgsConstructor;
 public class User {
     @Id 
     @GeneratedValue (strategy = jakarta.persistence.GenerationType.IDENTITY)
-    private int id;
+    private Long id;
     private String nombre;
     private String correo;
 }

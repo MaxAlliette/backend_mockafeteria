@@ -20,4 +20,8 @@ public class UserService {
     public User saveUser(User u){
         return repository.save(u);
     }
+
+    public User findById(int id){
+        return repository.findById(id).orElse(null);
+    }
 }
