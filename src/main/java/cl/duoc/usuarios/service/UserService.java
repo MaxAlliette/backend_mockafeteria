@@ -24,4 +24,20 @@ public class UserService {
     public User findById(int id){
         return repository.findById(id).orElse(null);
     }
+
+    public User updateUser(int id, User u){
+        if (repository.existsById(id)) {
+            u.setId(id);
+            return repository.save(u);
+        }
+        return null;
+    }
+
+    public boolean deleteUser(int id){
+        if (repository.existsById(id)) {
+            repository.deleteById(id);
+            return true;
+        }
+        return false;
+    }
 }
